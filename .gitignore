@@ -1,45 +1,57 @@
-# ========== 1. UV 虚拟环境、依赖锁 ==========
-.venv/
-uv.lock
-venv/
-env/
+# ====================== 全局模型文件夹（核心：任意层级models全部忽略） ======================
+**/models/
 
-# ========== 2. Python 缓存、编译文件 ==========
-__pycache__/
+# ========== 1. UV/Python 虚拟环境、依赖文件 ==========
+# 所有目录下的虚拟环境
+**/.venv/
+**/venv/
+**/env/
+# uv依赖锁定文件（多人协作可注释掉保留）
+uv.lock
+
+# ========== 2. Python 缓存、编译产物 ==========
+**/__pycache__/
 *.pyc
 *.pyo
 *.pyd
 *.py[cod]
 *$py.class
 
-# ========== 3. Jupyter Notebook 缓存 ==========
-.ipynb_checkpoints/
+# ========== 3. Jupyter Notebook 缓存文件 ==========
+**/.ipynb_checkpoints/
 *.ipynb_checkpoints
 *.nbconvert.ipynb
 
-# ========== 4. 敏感密钥（绝对不能上传！） ==========
-.env
-.env.local
-.env.dev
+# ========== 4. 敏感密钥、隐私配置（禁止上传） ==========
+**/.env
+**/.env.local
+**/.env.dev
 *.key
+*.secret
 
-# ========== 5. VS Code/Trae 编辑器配置 ==========
-.vscode/
+# ========== 5. IDE、系统隐藏文件 ==========
+**/.vscode/
 *.code-workspace
-.DS_Store
+# Mac系统文件
+**/.DS_Store
+# Windows缓存
+Thumbs.db
 
-# ========== 6. RAG 向量库、数据集、缓存 ==========
-faiss_index/
-vector_db/
-data/
-datasets/
+# ========== 6. RAG 向量库、数据集、离线缓存 ==========
+**/faiss_index/
+**/vector_db/
+**/faiss_vector_store/
+**/data/
+**/datasets/
 *.pkl
 *.h5
 *.csv
 *.parquet
+*.faiss
+*.index
 
-# ========== 7. 日志、临时文件 ==========
+# ========== 7. 日志、临时文件、运行缓存 ==========
 *.log
-logs/
-tmp/
-temp/
+**/logs/
+**/tmp/
+**/temp/

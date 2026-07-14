@@ -1,0 +1,67 @@
+[project]
+name = "02-agent"
+version = "0.1.0"
+description = "LLM Agent智能体实战，ReAct工具调用流程开发"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+authors = [{ name = "LLM Developer", email = "dev@example.com" }]
+keywords = ["llm", "agent", "react", "langchain", "tool-calling"]
+license = { text = "MIT" }
+
+dependencies = [
+    "openai>=2.45.0",
+    "pydantic>=2.13.4",
+    "python-dotenv>=1.2.2",
+    "langchain>=1.3.13",
+    "langchain-openai>=1.3.5",
+]
+
+[dependency-groups.dev]
+dev = [
+    # Agent联网搜索工具核心
+    "tavily-python>=0.7.26",
+    "serpapi>=0.1.7",
+    # 少量向量库兼容Agent自带检索能力
+    "faiss-cpu>=1.14.3",
+    "sentence-transformers>=5.6.0",
+    # Jupyter调试
+    "ipykernel>=7.3.0",
+    "ipython>=8.39.0",
+    "jupyter>=1.1.1",
+    # 代码规范&类型检查
+    "ruff>=0.15.21",
+    "mypy>=2.2.0",
+]
+
+# Ruff 最简基础配置
+[tool.ruff]
+target-version = "py310"
+exclude = [".venv", "*.ipynb_checkpoints", "__pycache__", "dist", "build", "*.pyc"]
+
+# 启用基础代码检查规则
+[tool.ruff.lint]
+select = ["E", "W", "I", "ANN"]
+
+# 格式化配置
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+
+# Mypy 类型校验
+[tool.mypy]
+python_version = "3.10"
+strict = false
+exclude = [".venv/"]
+mypy_path = ["."]
+
+# UV 虚拟环境配置
+[tool.uv]
+venv.location = ".venv"
+link-mode = "copy"
+lock = { refresh = true }
+
+# 自定义快捷命令
+[project.scripts]
+lint-fix = "ruff check --fix"
+type-check = "mypy ."
+lab = "jupyter lab"
