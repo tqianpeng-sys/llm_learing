@@ -7,6 +7,10 @@ requires-python = ">=3.10,<3.13"
 authors = [{ name = "LLM Developer", email = "dev@example.com" }]
 keywords = ["llm", "rag", "langchain", "vector-store", "embedding"]
 license = { text = "MIT" }
+packages = [{include = "src"}]
+# 关键：指定源码根目录
+[tool.setuptools.package-dir]
+"" = "src"
 
 # 生产运行依赖
 dependencies = [
@@ -44,6 +48,7 @@ exclude = [".venv", "*.ipynb_checkpoints", "__pycache__", "dist", "build"]
 
 [tool.ruff.lint]
 select = ["E", "W", "I", "ANN"]
+
 
 [tool.ruff.format]
 indent-style = "space"
